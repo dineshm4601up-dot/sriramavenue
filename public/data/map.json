@@ -1,0 +1,41 @@
+{
+  "groundAltitudeM": 327,
+  "areaRadiusM": 6000,
+  "mapType": "HYBRID",
+  "renderer": "3d",
+  "corners": {
+    "0": [
+      11.085741,
+      77.433951
+    ],
+    "1": [
+      11.085268,
+      77.435221
+    ],
+    "2": [
+      11.085761,
+      77.435506
+    ],
+    "4": [
+      11.086157,
+      77.434093
+    ]
+  },
+  "cornerNames": {
+    "0": "South-West",
+    "1": "South-East",
+    "2": "North-East",
+    "4": "North-West"
+  },
+  "approxCenter": [
+    11.085732,
+    77.434693
+  ],
+  "surroundings": {
+    "detailRadiusM": 500,
+    "radiusKm": 2.5,
+    "buildingRadiusM": 1500,
+    "skipLayers": [],
+    "hide": []
+  }
+}

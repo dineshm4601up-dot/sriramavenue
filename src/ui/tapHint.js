@@ -1,0 +1,6 @@
+// One-time hint: a hand taps on a real available plot near the middle of the free screen.
+import { S, el, on } from '../state.js'; import { statusOf } from '../data/status.js'; import { toScreen } from '../scene/index.js'; import { freeRect } from './free.js';
+export function tapHint() {
+  try { if (sessionStorage.getItem('hint')) return; sessionStorage.setItem('hint', 1); } catch { return; } const f = freeRect(), m = [(f.l + f.r) / 2, (f.t + f.b) / 2], best = S.layout.plots.filter(p => statusOf(p) === 'available').map(p => ({ s: toScreen(p.c) })).sort((a, b) => Math.hypot(a.s.x - m[0], a.s.y - m[1]) - Math.hypot(b.s.x - m[0], b.s.y - m[1]))[0]; if (!best) return;
+  const h = el(`<div id="hint" style="left:${best.s.x}px;top:${best.s.y}px"><b>Tap any plot to see its details</b><i></i><svg viewBox="0 0 24 24" fill="#fff" stroke="#1d2430" stroke-width="1.500" stroke-linejoin="round"><path d="M9 11V4.500a1.500 1.500 0 0 1 3 0V10l5.500 1.200c1 .2 1.700 1.100 1.600 2.100L18.500 18a4 4 0 0 1-4 3.500h-2a5 5 0 0 1-4-2L5 14.500c-.8-1.200.9-2.600 2-1.500z"/></svg></div>`); document.body.append(h); const end = () => { h.remove(); for (const e of ev) removeEventListener(e, end, true); }, ev = ['pointerdown', 'wheel', 'keydown']; ev.forEach(e => addEventListener(e, end, true)); setTimeout(end, 6500); on('camera', end); on('select', end); on('view', end);
+}

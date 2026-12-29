@@ -1,0 +1,339 @@
+{
+  "name": "Sri Ram Avenue",
+  "nameLocal": "",
+  "promoter": "Tiruppur Promoters",
+  "approvalLine": "RERA: TNRERA/PLI/1475/2025",
+  "approvalShort": "DTCP / LPA 55/2023",
+  "place": "Pudupalayam, Tiruppur",
+  "address": "Vellimalai palayam - Kangayam - Tiruppur Road, Pudupalayam, Tiruppur",
+  "addressLocal": "",
+  "lang": "en",
+  "disclaimer": "Areas and side lengths are approximate. The approved plan and the sale deed govern. The land around the layout is illustrative.",
+  "draft": "Preview: approval numbers and texts are waiting for the promoter’s confirmation.",
+  "logo": "brand/logo-192.png",
+  "peek": [
+    {
+      "value": "{plots}",
+      "label": "plots"
+    },
+    {
+      "value": "2.168",
+      "label": "acres"
+    },
+    {
+      "value": "33 ft",
+      "label": "main layout road"
+    }
+  ],
+  "contact": {
+    "whatsapp": "919629651834",
+    "whatsappDisplay": "96296 51834",
+    "phone": "+919629651834",
+    "phoneDisplay": "96296 51834",
+    "person": "Tiruppur Promoters",
+    "email": "tiruppurpromoters@gmail.com",
+    "website": "",
+    "facebook": "",
+    "instagram": "https://www.instagram.com/tiruppur_promoters/",
+    "office": "Near Kovilvazhi Bus Stand Backside, Tiruppur - 641606"
+  },
+  "locality": {
+    "title": "Nearby places",
+    "intro": "",
+    "note": "",
+    "showDistance": false,
+    "groups": [
+      {
+        "icon": "road",
+        "h": "Transport",
+        "items": [
+          [
+            "Kovil Vazhi Bus Stand",
+            "6"
+          ],
+          [
+            "Tiruppur Old Bus Stand",
+            "8"
+          ],
+          [
+            "Tiruppur Railway Station",
+            "10"
+          ]
+        ]
+      },
+      {
+        "icon": "school",
+        "h": "Schools and colleges",
+        "items": [
+          [
+            "Kongu Matriculation School, Pudupalayam",
+            "1"
+          ],
+          [
+            "Oxford Modern Matriculation School",
+            "4"
+          ],
+          [
+            "St. Joseph's College for Women",
+            "6"
+          ],
+          [
+            "Cheran College for Women",
+            "9"
+          ]
+        ]
+      },
+      {
+        "icon": "shop",
+        "h": "Shops and town",
+        "items": [
+          [
+            "DMart",
+            "6"
+          ]
+        ]
+      },
+      {
+        "icon": "work",
+        "h": "Workplaces",
+        "items": [
+          [
+            "SIDCO industrial area",
+            "5"
+          ]
+        ]
+      }
+    ]
+  },
+  "landmarks": {
+    "travel": {
+      "speedKmh": 35,
+      "roadFactor": 1.3
+    },
+    "items": [
+      {
+        "name": "Kovil Vazhi Bus Stand",
+        "icon": "road",
+        "lat": 11.05822,
+        "lng": 77.38871,
+        "roadKm": 10.7,
+        "major": true,
+        "arrow": true,
+        "arrowName": "",
+        "phoneName": "Kovil Vazhi"
+      },
+      {
+        "name": "Tiruppur Old Bus Stand",
+        "icon": "road",
+        "lat": 11.09818,
+        "lng": 77.34826,
+        "roadKm": 10.4,
+        "major": true,
+        "arrow": true,
+        "arrowName": "",
+        "phoneName": "Old Bus Stand"
+      },
+      {
+        "name": "Tiruppur Railway Station",
+        "icon": "road",
+        "lat": 11.10822,
+        "lng": 77.33987,
+        "roadKm": 12.4,
+        "major": true,
+        "arrow": true,
+        "arrowName": "",
+        "phoneName": "Railway Stn"
+      },
+      {
+        "name": "DMart",
+        "icon": "shop",
+        "lat": 11.10315,
+        "lng": 77.36245,
+        "roadKm": 8.7,
+        "major": true,
+        "arrow": true,
+        "arrowName": "",
+        "phoneName": "DMart"
+      },
+      {
+        "name": "St. Joseph's College for Women",
+        "icon": "school",
+        "lat": 11.101632,
+        "lng": 77.373696,
+        "major": true,
+        "arrow": true,
+        "arrowName": "",
+        "phoneName": "St. Joseph's"
+      },
+      {
+        "name": "SIDCO industrial area",
+        "icon": "work",
+        "lat": 11.116835,
+        "lng": 77.411745,
+        "major": true,
+        "arrow": true,
+        "arrowName": "",
+        "phoneName": "SIDCO"
+      }
+    ]
+  },
+  "highlights": {
+    "title": "Highlights",
+    "items": [
+      {
+        "icon": "road",
+        "text": "Tar road"
+      },
+      {
+        "icon": "wall",
+        "text": "Compound wall"
+      },
+      {
+        "icon": "light",
+        "text": "Street lights"
+      },
+      {
+        "icon": "solar",
+        "text": "Solar lights"
+      },
+      {
+        "icon": "water",
+        "text": "Water supply"
+      }
+    ]
+  },
+  "messages": {
+    "skip": "Hello, I am interested in Plot No. {n} at {layout}, {place}. Please share the details.",
+    "soldSkip": "Hello, Plot No. {n} at {layout} is sold. Do you have similar plots?",
+    "general": "Hello, I would like to know more about {layout}, {place}.",
+    "offer": "Hello, please share the current offers and prices at {layout}, {place}.",
+    "shareTitle": "Plot No. {n}, {layout}",
+    "shareText": "Have a look at Plot No. {n} at {layout}, {place}:"
+  },
+  "sizeBands": [],
+  "colors": {
+    "accent": "#0b7a3b",
+    "accentSoft": "#e4f4ea",
+    "highlight": "#f7941d",
+    "loading": "#06371c",
+    "status": {
+      "available": "#2fa866",
+      "booked": "#f2a71b",
+      "sold": "#d8433b"
+    },
+    "facing": {
+      "North": "#3f7fd6",
+      "South": "#e8803a",
+      "East": "#38a86b",
+      "West": "#9b62c9"
+    },
+    "size": [
+      "#9fd0f5",
+      "#4a97dc",
+      "#1f5da8"
+    ],
+    "commonUse": {
+      "park": "#7cc36a",
+      "temple": "#e2a04a",
+      "shop": "#b88ad6",
+      "open": "#c9c3a5"
+    }
+  },
+  "scene": {
+    "arch": {
+      "text": "SRI RAM AVENUE",
+      "pillar": "#f3efe6",
+      "beam": "#0b7a3b",
+      "trim": "#f7941d",
+      "sign": "#ffffff"
+    },
+    "wall": {
+      "color": "#f3efe6",
+      "cap": "#2a5fae"
+    }
+  },
+  "offer": {
+    "badges": [],
+    "show": false,
+    "text": "",
+    "button": "Offers"
+  },
+  "tabs": [
+    {
+      "name": "Layout",
+      "sections": [
+        {
+          "h": "At a glance",
+          "table": [
+            [
+              "Plots",
+              "41"
+            ],
+            [
+              "Total extent",
+              "2.168 acres (94,438 sq.ft)"
+            ],
+            [
+              "Plot sizes",
+              "1,148 to 5,924 sq.ft"
+            ],
+            [
+              "Entrance",
+              "West side, from the bitumen road"
+            ]
+          ]
+        },
+        {
+          "h": "Roads",
+          "table": [
+            [
+              "Main layout road",
+              "33 ft"
+            ],
+            [
+              "Cross roads",
+              "30 ft, 24 ft and 23 ft"
+            ]
+          ]
+        },
+        {
+          "h": "Reserved sites",
+          "list": [
+            "TANGEDCO site",
+            "Local Body site"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rules",
+      "sections": [
+        {
+          "h": "Approvals",
+          "table": [
+            [
+              "DTCP / LPA no.",
+              "55/2023"
+            ],
+            [
+              "RERA no.",
+              "TNRERA/PLI/1475/2025"
+            ],
+            [
+              "Village / taluk",
+              "Pudupalayam / Tiruppur"
+            ]
+          ]
+        },
+        {
+          "h": "Before you book",
+          "list": [
+            "Ask the promoter for a copy of the approved plan and the RERA certificate.",
+            "Check the plot’s sides and area on the approved plan and at the site.",
+            "Ask which building rules and setbacks apply to your plot."
+          ]
+        }
+      ]
+    }
+  ]
+}

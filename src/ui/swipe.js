@@ -1,0 +1,3 @@
+// Drag a bottom panel down by its top edge to close it (phones).
+import { phone } from '../state.js';
+export function swipeDown(p, close) { let y0 = null, dy = 0; p.addEventListener('pointerdown', e => { if (phone() && !e.target.closest('button,input,a') && e.target.closest('.grab,.ph')) { y0 = e.clientY; dy = 0; p.setPointerCapture(e.pointerId); } }); p.addEventListener('pointermove', e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); p.style.transform = `translateY(${dy}px)`; }); const end = () => { if (y0 == null) return; y0 = null; p.style.transform = ''; if (dy > 70) close(); }; p.addEventListener('pointerup', end); p.addEventListener('pointercancel', end); }
