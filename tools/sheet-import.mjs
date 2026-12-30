@@ -21,6 +21,8 @@ const LH = (T.Landmarks[0] || []).map(h => h.toLowerCase()), cell = (r, h) => r[
 for (const r of body('Landmarks')) { const lat = +cell(r, 'lat'), lng = +cell(r, 'lng'); if (!lat || !lng) { waiting.push(r[0]); continue; } landmarks.items.push({ name: r[0], icon: cell(r, 'type'), lat, lng, ...(+cell(r, 'road km') ? { roadKm: +cell(r, 'road km') } : {}), ...(+cell(r, 'fixed mins') ? { mins: +cell(r, 'fixed mins') } : {}), major: yes(cell(r, 'major (y/n)')), arrow: yes(cell(r, 'arrow (y/n)')), arrowName: cell(r, 'arrow name'), phoneName: cell(r, 'phone name') }); }
 if (waiting.length) console.log('Landmarks without a position (not drawn):', waiting.join('; '));
 const of = body('Offers'), oget = k => of.find(r => r[0] === k)?.[1] ?? '';
+// Price badge: Offers rows "price | value | unit | note". Without such rows the prices already in project.json are kept.
+const rates = of.filter(r => r[0] === 'price').map(([, value, unit, note]) => ({ value, unit, ...(note ? { note } : {}) })), price = rates.length ? { show: true, title: 'Plot Pricing', rows: rates } : fs.existsSync(D + 'project.json') ? rd('project.json').price : undefined;
 const layout = rd('layout.json'), project = {
   ...P, logo: B.logo || false, peek: body('Peek').map(([value, label]) => ({ value, label })), contact: C, locality: loc, landmarks,
   highlights: { title: 'Highlights', items: body('Highlights').map(([icon, text]) => ({ icon, text })) },
@@ -28,7 +30,7 @@ const layout = rd('layout.json'), project = {
   sizeBands: P.sizeBand1 ? [+P.sizeBand1, +P.sizeBand2] : [],
   colors: { accent: B.accent, accentSoft: B.accentSoft, highlight: B.highlight, loading: B.loading, status: { available: '#2fa866', booked: '#f2a71b', sold: '#d8433b' }, facing: { North: '#3f7fd6', South: '#e8803a', East: '#38a86b', West: '#9b62c9' }, size: ['#9fd0f5', '#4a97dc', '#1f5da8'], commonUse: { park: '#7cc36a', temple: '#e2a04a', shop: '#b88ad6', open: '#c9c3a5', transformer: '#b9b2a3' } },
   scene: { arch: { text: B.archText, pillar: B.archPillar, beam: B.archBeam, trim: B.archTrim, sign: B.archSign }, wall: { color: B.wallColor, cap: B.wallCap } },
-  offer: { badges: of.filter(r => !['show', 'text', 'button'].includes(r[0])).map(([icon, text]) => ({ icon, text })), show: /^y/i.test(oget('show')), text: oget('text'), button: oget('button') || 'Offers' }, tabs,
+  offer: { badges: of.filter(r => !['show', 'text', 'button', 'price'].includes(r[0])).map(([icon, text]) => ({ icon, text })), show: /^y/i.test(oget('show')), text: oget('text'), button: oget('button') || 'Offers' }, price, tabs,
 };
 wr('project.json', project);
 const map = fs.existsSync(D + 'map.json') ? rd('map.json') : { groundAltitudeM: 0, areaRadiusM: 6000, mapType: 'HYBRID', renderer: '3d' };

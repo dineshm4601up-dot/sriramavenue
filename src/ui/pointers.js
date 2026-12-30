@@ -1,7 +1,7 @@
 // Nearby places over both views: an arrow at the edge with name and travel time while a place is off screen, a pin at its real spot when it is in view.
 import { S, el, esc, phone, on } from '../state.js'; import { freeRect } from './free.js'; import { nearby } from '../data/nearby.js'; import { I } from './icons.js';
 let tags = null, box, last = null;
-const AVOID = ['.map-mode .mapname', '#compass', '#rotate', '#actions', '#osm', '#mapbar .back'];
+const AVOID = ['.map-mode .mapname', '#compass', '#rotate', '#actions', '#osm', '#mapbar .back', '#price>button'];
 const short = i => phone() ? (i.major === false ? '' : i.phoneName || i.arrowName || i.name) : i.arrowName || i.name, text = (i, full) => { const n = full ? i.name : short(i); return `${n ? `<span class="n">${esc(n)}</span>` : ''}<span class="m">${i.mins} min${full ? ` (${i.km.toFixed(1)} km)` : ''}</span>`; };
 function build() {
   box = el('<div id="pointers"></div>'); document.body.append(box); tags = nearby().filter(i => i.arrow !== false).map(i => {

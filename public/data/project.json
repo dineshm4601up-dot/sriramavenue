@@ -164,6 +164,28 @@
         "arrow": true,
         "arrowName": "",
         "phoneName": "SIDCO"
+      },
+      {
+        "name": "Indian Oil",
+        "icon": "Fuel",
+        "lat": 11.08763,
+        "lng": 77.436503,
+        "roadKm": 0.5,
+        "major": true,
+        "arrow": true,
+        "arrowName": "",
+        "phoneName": "Indian Oil"
+      },
+      {
+        "name": "Sri Mani Mahal",
+        "icon": "Mahal",
+        "lat": 11.092786,
+        "lng": 77.440582,
+        "roadKm": 1.2,
+        "major": true,
+        "arrow": true,
+        "arrowName": "",
+        "phoneName": "Sri Mani Mahal"
       }
     ]
   },
@@ -248,6 +270,21 @@
     "show": false,
     "text": "",
     "button": "Offers"
+  },
+  "price": {
+    "show": true,
+    "title": "Plot Pricing",
+    "rows": [
+      {
+        "value": "₹1,835",
+        "unit": "Sq. Ft."
+      },
+      {
+        "value": "₹8,00,000",
+        "unit": "Cent",
+        "note": "₹8 Lakhs per Cent"
+      }
+    ]
   },
   "tabs": [
     {
