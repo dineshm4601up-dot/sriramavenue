@@ -51,11 +51,13 @@ plots.sort((a, b) => a.n - b.n);
 // ---- cameras: direction from pos to target; "fit" ones are pulled back until the site fits the free screen ----
 const m0 = M(ROADS[0].line[0]), m1 = M(ROADS[0].line[1]), L = Math.hypot(m1[0] - m0[0], m1[1] - m0[1]), u = [(m1[0] - m0[0]) / L, (m1[1] - m0[1]) / L], s = [-u[1], u[0]];
 const go = (a, b, d) => [r3(a[0] + b[0] * d), r3(a[1] + b[1] * d)], v3 = (p, y) => [p[0], y, p[1]], cc = common[0].c;
+// home: the first view, 300 m above the ground and 300 m away. The road along the north is in the picture; portrait keeps the same direction so it stays there.
 const cameras = {
+  home: { label: 'Overview', pos: v3(go([0, -36], s, 300), 300), target: [0, 0, -36], portrait: { pos: v3(go([0, -30], s, 300), 300), target: [0, 0, -30] } },
   aerial: { label: 'Aerial 3D', fit: true, pos: v3(go([0, 0], s, 110), 110), target: [0, 0, 0], portrait: { pos: v3(go([0, 0], u, -105), 125), target: [0, 0, 0] } },
   top: { label: 'Top plan', fit: true, pos: [0, 200, .2], target: [0, 0, 0], portrait: { pos: v3(go([0, 0], u, -.2), 200), target: [0, 0, 0] } },
   entrance: { label: 'Entrance', pos: v3(go(go(m0, u, -34), s, 7), 10), target: v3(go(m0, u, 16), 2) },
-  common: { label: 'Reserved sites', pos: v3(go(go(cc, u, -26), s, -34), 26), target: v3(cc, 0) },
+  common: { label: 'Reserved sites', pos: v3(go(go(cc, u, 21), s, -23), 19), target: v3(go(cc, u, 1), 1.5) },
   wide: { label: 'Surroundings', pos: v3(go([0, 0], s, 540), 330), target: [0, 0, 0], portrait: { pos: v3(go([0, 0], u, -540), 330), target: [0, 0, 0] } },
   north: { label: 'From north', fit: true, pos: v3(go([0, 0], s, -110), 100), target: [0, 0, 0] },
 };

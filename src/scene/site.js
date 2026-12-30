@@ -6,10 +6,10 @@ const rot = { value: 0 };
 export function buildSite(scene) {
   const { layout: L, project: P } = S, add = (m, o = {}) => { m.receiveShadow = true; m.castShadow = !!o.cast; scene.add(m); return m; };
   // roads: the whole site as asphalt, then the roads outside
-  add(new T.Mesh(new Mesher().prism(L.boundary, -.5, .06, '#6d7278', '#5a5f64').build(), vc({ map: noise('#ffffff', 26, 10), roughness: .97 })));
-  const ext = new Mesher(); for (const r of L.extRoads) ext.prism(r.poly, -.5, r.surface === 'mud' ? .03 : .045, r.surface === 'mud' ? '#a98457' : '#7b7f84'); add(new T.Mesh(ext.build(), vc({ map: noise('#ffffff', 22, 10) })));
+  add(new T.Mesh(new Mesher().prism(L.boundary, -.5, .06, '#5d6268', '#4e5358').build(), vc({ map: noise('#ffffff', 26, 10), roughness: .97 })));
+  const ext = new Mesher(); for (const r of L.extRoads) ext.prism(r.poly, -.5, r.surface === 'mud' ? .03 : .045, r.surface === 'mud' ? '#a98457' : '#666b70'); add(new T.Mesh(ext.build(), vc({ map: noise('#ffffff', 22, 10) })));
   const paint = new Mesher(), dash = (a, b, w, on, off) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; for (let d = 2; d + on < l - 1; d += on + off) paint.strip([a[0] + u[0] * d, a[1] + u[1] * d], [a[0] + u[0] * (d + on), a[1] + u[1] * (d + on)], w, .05, .085, '#f5f3ea'); };
-  for (const r of L.roads) dash(...r.line, .16, 2, 2.6); for (const r of L.extRoads) if (r.surface !== 'mud') for (let i = 1; i < r.line.length; i++) dash(r.line[i - 1], r.line[i], .2, 3, 4);
+  for (const r of L.roads) dash(...r.line, .16, 2, 2.6); for (const r of L.extRoads) if (r.surface !== 'mud') for (let i = 1; i < r.line.length; i++) dash(r.line[i - 1], r.line[i], .26, 3, 4);
   add(new T.Mesh(paint.build(), vc()));
   // plots: pale kerb base and the coloured top
   const base = new Mesher(), top = new Mesher(); ranges = [];
@@ -21,8 +21,8 @@ export function buildSite(scene) {
 export function recolor() { const c = plotMesh.geometry.attributes.color, k = new T.Color(); for (const [a, b, p] of ranges) { k.set(colorOf(p)); for (let i = a * 3; i < b * 3; i++) c.setXYZ(i, k.r, k.g, k.b); } c.needsUpdate = true; }
 // numbers: one quad per plot from a canvas atlas, all turned together so they read upright
 function plotNumbers(plots) {
-  const cols = 8, rows = Math.ceil(plots.length / cols), W = 128, H = 80, tex = canvasTex(cols * W, rows * H, x => { x.font = '800 62px "Segoe UI",Roboto,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; plots.forEach((p, i) => { const cx = (i % cols + .5) * W, cy = (Math.floor(i / cols) + .54) * H; x.strokeStyle = 'rgba(15,25,30,.85)'; x.lineWidth = 11; x.strokeText(p.n, cx, cy); x.fillStyle = '#fff'; x.fillText(p.n, cx, cy); }); });
-  tex.anisotropy = 8; const pos = [], uv = [], ctr = [], idx = [], ax = S.layout.axis, h = 2.35, w = h * W / H;
+  const cols = 8, rows = Math.ceil(plots.length / cols), W = 256, H = 160, tex = canvasTex(cols * W, rows * H, x => { x.font = '700 92px Montserrat,"Segoe UI",Roboto,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; plots.forEach((p, i) => { const cx = (i % cols + .5) * W, cy = (Math.floor(i / cols) + .53) * H; x.strokeStyle = 'rgba(12,28,20,.55)'; x.lineWidth = 9; x.strokeText(p.n, cx, cy); x.fillStyle = '#fff'; x.fillText(p.n, cx, cy); }); });
+  tex.anisotropy = 16; const pos = [], uv = [], ctr = [], idx = [], ax = S.layout.axis, h = 2, w = h * W / H;
   plots.forEach((p, i) => { const u0 = (i % cols) / cols, v1 = 1 - Math.floor(i / cols) / rows; [[-w, -h, 0, 0], [w, -h, 1, 0], [w, h, 1, 1], [-w, h, 0, 1]].forEach(([a, b, u, v]) => { pos.push(p.c[0] + ax[0] * a + ax[1] * b, .36, p.c[1] + ax[1] * a - ax[0] * b); ctr.push(p.c[0], p.c[1]); uv.push(u0 + u / cols, v1 - (1 - v) / rows); }); const k = i * 4; idx.push(k, k + 1, k + 2, k, k + 2, k + 3); });
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('ctr', new T.Float32BufferAttribute(ctr, 2)); g.setIndex(idx);
   const m = new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, toneMapped: false });

@@ -26,13 +26,13 @@ const layout = rd('layout.json'), project = {
   highlights: { title: 'Highlights', items: body('Highlights').map(([icon, text]) => ({ icon, text })) },
   messages: kv('Messages'),
   sizeBands: P.sizeBand1 ? [+P.sizeBand1, +P.sizeBand2] : [],
-  colors: { accent: B.accent, accentSoft: B.accentSoft, highlight: B.highlight, loading: B.loading, status: { available: '#2fa866', booked: '#f2a71b', sold: '#d8433b' }, facing: { North: '#3f7fd6', South: '#e8803a', East: '#38a86b', West: '#9b62c9' }, size: ['#9fd0f5', '#4a97dc', '#1f5da8'], commonUse: { park: '#7cc36a', temple: '#e2a04a', shop: '#b88ad6', open: '#c9c3a5' } },
+  colors: { accent: B.accent, accentSoft: B.accentSoft, highlight: B.highlight, loading: B.loading, status: { available: '#2fa866', booked: '#f2a71b', sold: '#d8433b' }, facing: { North: '#3f7fd6', South: '#e8803a', East: '#38a86b', West: '#9b62c9' }, size: ['#9fd0f5', '#4a97dc', '#1f5da8'], commonUse: { park: '#7cc36a', temple: '#e2a04a', shop: '#b88ad6', open: '#c9c3a5', transformer: '#b9b2a3' } },
   scene: { arch: { text: B.archText, pillar: B.archPillar, beam: B.archBeam, trim: B.archTrim, sign: B.archSign }, wall: { color: B.wallColor, cap: B.wallCap } },
   offer: { badges: of.filter(r => !['show', 'text', 'button'].includes(r[0])).map(([icon, text]) => ({ icon, text })), show: /^y/i.test(oget('show')), text: oget('text'), button: oget('button') || 'Offers' }, tabs,
 };
 wr('project.json', project);
 const map = fs.existsSync(D + 'map.json') ? rd('map.json') : { groundAltitudeM: 0, areaRadiusM: 6000, mapType: 'HYBRID', renderer: '3d' };
-const list = v => (v || '').split(',').map(s => s.trim()).filter(Boolean); map.surroundings = { detailRadiusM: +SU.detailRadiusM || 500, radiusKm: +SU.radiusKm || 2.5, buildingRadiusM: +SU.buildingRadiusM || 1500, skipLayers: list(SU.skipLayers), hide: list(SU.hide) }; map.corners = {}; map.cornerNames = {};
+const list = v => (v || '').split(',').map(s => s.trim()).filter(Boolean); map.startView = /^map/i.test(P.startView || '') ? 'map' : '3d'; map.surroundings = { detailRadiusM: +SU.detailRadiusM || 500, radiusKm: +SU.radiusKm || 2.5, buildingRadiusM: +SU.buildingRadiusM || 1500, skipLayers: list(SU.skipLayers), hide: list(SU.hide) }; map.corners = {}; map.cornerNames = {};
 for (const [c, name, la, ln] of body('Corners')) { const i = /^\d+$/.test(c) ? +c : layout.corners[c.toLowerCase()]; if (i == null || !(+la) || !(+ln)) throw Error('Corners row not usable: ' + c); map.corners[i] = [+la, +ln]; map.cornerNames[i] = name; }
 map.approxCenter = ['0', '1'].map(k => +(Object.values(map.corners).reduce((a, c) => a + c[k], 0) / Object.keys(map.corners).length).toFixed(6)); wr('map.json', map);
 for (const [id, title, kind, use, shows] of body('CommonUse')) { const c = layout.commonUse.find(c => c.id === id); if (!c) throw Error('CommonUse: no such site on the drawing: ' + id); Object.assign(c, { title, kind, rows: [['Use', use], ['Model shows', shows]] }); }

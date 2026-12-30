@@ -37,5 +37,6 @@
     "buildingRadiusM": 1500,
     "skipLayers": [],
     "hide": []
-  }
+  },
+  "startView": "3d"
 }

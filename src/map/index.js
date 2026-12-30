@@ -1,5 +1,5 @@
 // Map View: 3D map first, 2D satellite map if that fails, readable message if the key has a problem.
-import { S, on, emit, $, el, esc } from '../state.js'; import { I } from '../ui/icons.js'; import { loadGoogle, problem } from './google.js';
+import { S, on, emit, $, el, esc } from '../state.js'; import { I } from '../ui/icons.js'; import { footButton, pick } from '../ui/footer.js'; import { loadGoogle, problem } from './google.js';
 let R = null; const box = () => $('#viewmap');
 export function message(t) { box().querySelector('.mapmsg')?.remove(); const m = el(`<div class="mapmsg" role="alert"><b>The map is not available</b><span>${esc(t)}</span><button class="main">Back to 3D view</button></div>`); m.querySelector('button').onclick = () => emit('to3d'); box().append(m); }
 export async function open(key, o = {}) {
@@ -8,5 +8,5 @@ export async function open(key, o = {}) {
     if (problem.text) message(problem.text); bar(); on('recolor', () => R.recolor()); on('select', p => { if (S.view === 'map' || !p) R.select(p); }); if (o.calibrate) (await import('./calibrate.js')).calibrate(maps, R.raw, box()); }
   R.recolor(); R.home(0); if (R.kind === '2d') emit('mapHeading', 0);
 }
-function bar() { const b = $('#mapbar'), names = () => R.hasNames() ? 'Hide names' : 'Show names', add = (t, f, c = '') => { const e = el(`<button class="${c}">${t}</button>`); e.onclick = () => f(e); b.append(e); return e; }; add('Fit', () => R.fit()); add('Top', () => R.top()); if (R.kind === '3d') add('Rotate', () => R.rotate()); else document.body.classList.add('no-turn'); add(names(), e => { R.names(); e.textContent = names(); }); const back = add('◎ Back to site', () => R.fit(), 'back'); back.hidden = true; on('mapAway', v => { back.hidden = !v; }); }
+function bar() { const b = $('#mapbar'), names = () => R.hasNames() ? 'Hide names' : 'Show names', add = (t, id, f, c = '') => { const e = footButton(el(`<button class="${c}">${t}</button>`), 'm:' + id, () => f(e)); b.append(e); return e; }; add('Overview', 'home', () => R.home(1500)); add('Fit', 'fit', () => R.fit()); add('Top', 'top', () => R.top()); if (R.area) add('Area', 'area', () => R.area()); if (R.kind === '3d') add('Rotate', 'rotate', () => R.rotate()); else document.body.classList.add('no-turn'); add(names(), 'names', e => { R.names(); e.textContent = names(); }); const back = el('<button class="back">◎ Back to site</button>'); back.onclick = () => { pick('m:fit'); R.fit(); }; back.hidden = true; b.append(back); on('mapAway', v => { back.hidden = !v; }); }
 export const flyTo = p => R?.flyTo(p), rotate = () => R?.rotate(), northUp = () => R?.northUp();

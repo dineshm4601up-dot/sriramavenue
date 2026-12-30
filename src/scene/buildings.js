@@ -17,7 +17,7 @@ function windows(m, p, h, i, shed) {
     for (let f = 0; f < floors; f++) for (let j = 0; j < c; j++) { const s = l * (j + .5) / c, y = Y + f * 3.2; if (!f && !door && j === Math.floor(c / 2) && l > 4) { door = true; put(s - (shed ? 1.8 : .55), shed ? 3.6 : 1.1, Y, Y + (shed ? 3.6 : 2.1), D); continue; } if (shed) put(s - 1.2, 2.4, Y + h * .68, Y + h * .82, G); else put(s - .65, 1.3, y + 1, y + 2.2, G); } });
 }
 export function buildBuildings(scene) {
-  boxes = []; const B = S.buildings; if (!B?.list?.length) return; const solid = new Mesher(), shade = new Mesher(), dark = new T.Color('#fff'), far = LOW ? 900 : 1e9, detail = LOW ? 260 : 520;
+  boxes = []; const B = S.buildings; if (!B?.list?.length) return; const solid = new Mesher(), shade = new Mesher(), dark = new T.Color('#fff'), far = LOW ? 900 : 1e9, detail = LOW ? 260 : 620, live = LOW ? 115 : 300;
   B.list.forEach((v, i) => {
     let p = []; for (let k = 1; k < v.length; k += 2) p.push([v[k] / 10, v[k + 1] / 10]); const c = [0, 1].map(k => p.reduce((s, a) => s + a[k], 0) / p.length), d = Math.hypot(...c); if (d > far) return; const area = signed(p); if (area < 0) p.reverse(); const A = Math.abs(area), four = p.length === 4;
     if (d < 760) boxes.push([Math.min(...p.map(a => a[0])), Math.min(...p.map(a => a[1])), Math.max(...p.map(a => a[0])), Math.max(...p.map(a => a[1]))]);
@@ -27,8 +27,9 @@ export function buildBuildings(scene) {
     else { const q = short > 3 ? inset(p, .3) : null; if (q && q.every(a => Number.isFinite(a[0])) && signed(q) > 0) { solid.prism(q, Y + h + .04, Y + h + .04, pick(FLAT, i, 3)); if (d < detail * 1.6 && short > 6) { const s = (x, w) => [c[0] + (p[0][0] - c[0]) * x + w[0], c[1] + (p[0][1] - c[1]) * x + w[1]], z = shed ? 0 : 1; if (z) { solid.prism([s(.42, [-1.2, -1.4]), s(.42, [1.2, -1.4]), s(.42, [1.2, 1.4]), s(.42, [-1.2, 1.4])], Y + h, Y + h + 2.3, '#ddd6c8', wall); solid.prism([s(-.4, [-.6, -.6]), s(-.4, [.6, -.6]), s(-.4, [.6, .6]), s(-.4, [-.6, .6])], Y + h, Y + h + 1.2, '#2f3437'); } } } }
     if (d < detail) windows(solid, p, h, i, shed);
     // soft ground shadow, so far buildings stand on the ground too (the live shadow covers only the site)
-    const o = [h * .55, -h * .43], y = Y + .07 + (i % 5) * .004, g = a => [a[0], y, a[1]], t = p.map(a => [a[0] + o[0], a[1] + o[1]]); shade.prism(t, y, y, dark); p.forEach((a, k) => { const n = (k + 1) % p.length; quad(shade, g(a), g(p[n]), g(t[n]), g(t[k]), dark); });
+    if (d < live) return; const o = [h * .6, -h * .467], y = Y + .07 + (i % 5) * .004, g = a => [a[0], y, a[1]], t = p.map(a => [a[0] + o[0], a[1] + o[1]]); shade.prism(t, y, y, dark); p.forEach((a, k) => { const n = (k + 1) % p.length; quad(shade, g(a), g(p[n]), g(t[n]), g(t[k]), dark); });
   });
+  for (let i = 0; i < solid.p.length; i += 3) if (solid.p[i + 1] < Y + .05) for (let k = 0; k < 3; k++) solid.c[i + k] *= .66; // darker towards the ground, like real corner shade
   const s = new T.Mesh(shade.build(), new T.MeshBasicMaterial({ color: '#3d3a26', side: T.DoubleSide, transparent: true, opacity: .3, depthWrite: false })); s.material.fog = true; scene.add(s);
   const m = new T.Mesh(solid.build(), new T.MeshStandardMaterial({ vertexColors: true, roughness: .92, side: T.DoubleSide })); m.castShadow = m.receiveShadow = true; scene.add(m);
   for (const n of B.names || []) { const o = new CSS2DObject(el(`<div class="lb place bld">${esc(n.name)}</div>`)); o.position.set(n.p[0], 14, n.p[1]); o.userData.far = 1300; scene.add(o); }

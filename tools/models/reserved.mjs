@@ -1,0 +1,5 @@
+// Reserved-site models -> public/models/<kind>.glb, for Map View. Run after the layout or a reserved site's kind changes.
+import fs from 'fs'; import * as T from 'three'; import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'; import { reservedModel } from '../../src/scene/reserved.js'; import { fitGeo } from '../../src/map/geo.js';
+globalThis.FileReader ??= class { readAsArrayBuffer(b) { b.arrayBuffer().then(r => { this.result = r; this.onloadend?.(); }); } };
+const rd = f => JSON.parse(fs.readFileSync('public/data/' + f, 'utf8')), L = rd('layout.json'), geo = fitGeo(L.boundary, rd('map.json').corners); fs.mkdirSync('public/models', { recursive: true });
+for (const c of L.commonUse) { const g = reservedModel(c); if (!g) continue; g.translate(0, -.32 + .15, 0); g.rotateY((geo?.rotationDeg || 0) * Math.PI / 180); const s = new T.Scene(); s.add(new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .8, metalness: 0 }))); const b = await new GLTFExporter().parseAsync(s, { binary: true }); fs.writeFileSync(`public/models/${c.kind}.glb`, Buffer.from(b)); console.log(c.kind + '.glb', Math.round(b.byteLength / 1024) + ' KB'); }

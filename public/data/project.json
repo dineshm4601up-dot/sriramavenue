@@ -156,16 +156,6 @@
         "phoneName": "DMart"
       },
       {
-        "name": "St. Joseph's College for Women",
-        "icon": "school",
-        "lat": 11.101632,
-        "lng": 77.373696,
-        "major": true,
-        "arrow": true,
-        "arrowName": "",
-        "phoneName": "St. Joseph's"
-      },
-      {
         "name": "SIDCO industrial area",
         "icon": "work",
         "lat": 11.116835,
@@ -236,7 +226,8 @@
       "park": "#7cc36a",
       "temple": "#e2a04a",
       "shop": "#b88ad6",
-      "open": "#c9c3a5"
+      "open": "#c9c3a5",
+      "transformer": "#b9b2a3"
     }
   },
   "scene": {
@@ -299,8 +290,8 @@
         {
           "h": "Reserved sites",
           "list": [
-            "TANGEDCO site",
-            "Local Body site"
+            "TANGEDCO – Transformer Site",
+            "Local Bodies – Park"
           ]
         }
       ]

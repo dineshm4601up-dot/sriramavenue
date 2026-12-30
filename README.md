@@ -9,6 +9,9 @@ Run it: `npm install`, then `npm run dev` (http://localhost:5173). Full spec and
 | Plot sizes or facing | change the Plots tab, run the import, then `npm run layout` |
 | Real surroundings | set `detailRadiusM`, `radiusKm`, `skipLayers`, `hide` in the Surroundings tab, run the import, then `node tools/surroundings/osm.mjs` |
 | Real buildings in the 3D view | set `buildingRadiusM` in the Surroundings tab, run the import, then `node tools/surroundings/buildings.mjs` (run it after `osm.mjs`). Put a name in `hide` to drop its label |
+| First camera | `home` in the cameras list of `tools/cad-import/build-layout.mjs` (300 m up, 300 m away), then `npm run layout` and the import |
+| Open with Map View instead of the 3D View | add a row `startView`, `map` to the Project tab, run the import. Each map opening counts towards Google's usage |
+| Reserved-site models | `Kind` in the CommonUse tab: `transformer`, `park` or `open`. Run the import, then `node tools/models/reserved.mjs` (makes the Map View models) |
 | Nearby places: direction and minutes | `Landmarks` tab: fill `Lat` and `Lng` (and `Road km` if known), run the import. A place without a position stays in the Locality list but gets no arrow. Minutes = road distance at `speedKmh` (Surroundings tab), or `Fixed mins` |
 | Remove the yellow "Preview" note | clear `draft` in the Project tab and import again |
 
