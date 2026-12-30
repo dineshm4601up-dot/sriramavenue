@@ -1,5 +1,5 @@
 // Photorealistic 3D map. Plots are ground-draped 3D-map polygons, so they follow the real slope of the land.
-import { S, emit, CALM } from '../state.js'; import { colorOf } from '../data/status.js'; import { edgeLabels } from '../data/sides.js'; import { inPoly, signed } from '../scene/geom.js'; import { ll, outline, shape, shift, axisDeg } from './shared.js'; import { place, widthOf } from './groundText.js'; import { updatePointers } from '../ui/pointers.js';
+import { S, emit, CALM } from '../state.js'; import { colorOf } from '../data/status.js'; import { edgeLabels } from '../data/sides.js'; import { inPoly, signed } from '../scene/geom.js'; import { ll, outline, shape, shift, axisDeg, sideRoads, dashes } from './shared.js'; import { place, widthOf } from './groundText.js'; import { updatePointers } from '../ui/pointers.js';
 // home: 300 m above the ground and 300 m away (range = 300 x root 2, tilt 45)
 const MODEL_HEADING = 0, MODEL_TILT = 270, HOME = 424, FAR = 9000, SITE = 330, FOV = 35 * Math.PI / 180;
 export async function create3d(maps, box) {
@@ -11,9 +11,11 @@ export async function create3d(maps, box) {
   // text on the ground: a list of digit polygons that can be turned in quarter or half turns
   const text = (t, h, c, base, step, o) => { const w = { base, step, at: null, els: [] }; w.turn = (head, now) => { const cur = w.at ?? base, off = Math.atan2(Math.sin(head - cur), Math.cos(head - cur)); if (!now && Math.abs(off) <= step / 2 + .17) return; w.at = base + Math.round((head - base) / step) * step; place(t, h, c, w.at).forEach((g, i) => { if (w.els[i]) setPath(w.els[i], g.outer, g.holes); else w.els.push(poly(g.outer, o, g.holes, true)); }); }; w.show = v => w.els.forEach(e => v ? m.append(e) : e.remove()); return w; };
   const WHITE = { fillColor: '#ffffff', strokeColor: 'rgba(255,255,255,.01)', strokeWidth: 0, zIndex: 5 }, DARK = { fillColor: '#1d2430', strokeColor: 'rgba(255,255,255,.01)', strokeWidth: 0, zIndex: 7 }, axis = Math.atan2(S.layout.axis[1], S.layout.axis[0]), headNow = () => ((m.heading || 0) + (S.geo.rotationDeg || 0)) * Math.PI / 180;
+  for (const r of sideRoads()) poly(r, { fillColor: '#5f646a', strokeColor: '#c9c1a2', strokeWidth: 1.5 });
   poly(outline(), { fillColor: 'rgba(95,100,106,.92)', strokeColor: '#ffd52e', strokeWidth: 4 });
   for (const p of S.layout.plots) { polys.push([poly(shape(p), { fillColor: colorOf(p), strokeColor: '#ffffff', strokeWidth: 1.5, zIndex: 2 }), p]); const n = text(String(p.n), 1.5, p.c, axis, Math.PI / 2, WHITE); n.plot = p; n.turn((axisDeg() + (S.geo.rotationDeg || 0)) * Math.PI / 180, true); nums.push(n); }
   for (const c of S.layout.commonUse) poly(shape(c), { fillColor: S.project.colors.commonUse[c.kind] || '#c9c3a5', strokeColor: '#fff', strokeWidth: 1.5, zIndex: 2 });
+  for (const d of dashes()) poly(d, { ...WHITE, fillColor: '#f5f3ea', zIndex: 3 });
   // reserved sites: the same true-scale models as in the 3D view
   const models = async () => { if (!L.Model3DElement) return; for (const c of S.layout.commonUse) if (c.kind === 'transformer' || c.kind === 'park') { const p = ll(c.c); m.append(new L.Model3DElement({ src: new URL(`/models/${c.kind}.glb`, location.href).href, position: { ...p, altitude: 0 }, altitudeMode: 'CLAMP_TO_GROUND', orientation: { heading: MODEL_HEADING, tilt: MODEL_TILT, roll: 0 }, scale: 1 })); } }; models().catch(e => console.warn('Reserved-site models not shown:', e));
   // name banner: our own element, placed with Google's camera (centre, range, tilt, heading, field of view)
