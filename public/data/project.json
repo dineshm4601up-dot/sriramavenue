@@ -186,6 +186,17 @@
         "arrow": true,
         "arrowName": "",
         "phoneName": "Sri Mani Mahal"
+      },
+      {
+        "name": "Sivanmalai Murugan Temple",
+        "icon": "Temple",
+        "lat": 11.032868,
+        "lng": 77.533827,
+        "roadKm": 11,
+        "major": true,
+        "arrow": true,
+        "arrowName": "",
+        "phoneName": "Sivanmalai Murugan Temple"
       }
     ]
   },
