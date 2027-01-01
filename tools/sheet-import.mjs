@@ -23,8 +23,10 @@ if (waiting.length) console.log('Landmarks without a position (not drawn):', wai
 const of = body('Offers'), oget = k => of.find(r => r[0] === k)?.[1] ?? '';
 // Price badge: Offers rows "price | value | unit | note". Without such rows the prices already in project.json are kept.
 const rates = of.filter(r => r[0] === 'price').map(([, value, unit, note]) => ({ value, unit, ...(note ? { note } : {}) })), price = rates.length ? { show: true, title: 'Plot Pricing', rows: rates } : fs.existsSync(D + 'project.json') ? rd('project.json').price : undefined;
+// Google Maps address of the location button: Project row "mapLink", else the one already in project.json
+const mapLink = P.mapLink || (fs.existsSync(D + 'project.json') && rd('project.json').mapLink);
 const layout = rd('layout.json'), project = {
-  ...P, logo: B.logo || false, peek: body('Peek').map(([value, label]) => ({ value, label })), contact: C, locality: loc, landmarks,
+  ...P, ...(mapLink ? { mapLink } : {}), logo: B.logo || false, peek: body('Peek').map(([value, label]) => ({ value, label })), contact: C, locality: loc, landmarks,
   highlights: { title: 'Highlights', items: body('Highlights').map(([icon, text]) => ({ icon, text })) },
   messages: kv('Messages'),
   sizeBands: P.sizeBand1 ? [+P.sizeBand1, +P.sizeBand2] : [],
